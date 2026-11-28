@@ -89,7 +89,18 @@ def get_wav_info(args):
     elif args.wav_paths and len(args.wav_paths) >= 1:
         wavs = [(base(p), p) for p in sorted(args.wav_paths)]
     elif args.wav_scp:
-        wavs = [line.strip().split() for line in open(args.wav_scp)]
+        wavs = []
+        with open(args.wav_scp) as scp:
+            for line_number, line in enumerate(scp, 1):
+                fields = line.strip().split(maxsplit=1)
+                if not fields:
+                    continue
+                if len(fields) != 2:
+                    raise ValueError(
+                        f"{args.wav_scp}: line {line_number} must contain an utterance ID and WAV path"
+                    )
+                uttid, wav_path = fields
+                wavs.append((uttid, wav_path))
     elif args.wav_dir:
         wavs = glob.glob(f"{args.wav_dir}/**/*.wav", recursive=True)
         wavs = [(base(p), p) for p in sorted(wavs)]
