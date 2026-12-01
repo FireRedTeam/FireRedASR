@@ -38,7 +38,7 @@ parser.add_argument("--temperature", type=float, default=1.0)
 
 def main(args):
     wavs = get_wav_info(args)
-    fout = open(args.output, "w") if args.output else None
+    fout = open(args.output, "w", encoding="utf-8") if args.output else None
 
     model = FireRedAsr.from_pretrained(args.asr_type, args.model_dir)
 
